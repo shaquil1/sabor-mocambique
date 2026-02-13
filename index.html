@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Gourmet | Sabor de Moçambique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="banner-restaurante"></div>
+        <div class="header-content">
+            <div class="perfil-wrapper">
+<img src="imagens/sabores.jpeg" alt="Logo do Restaurante">
+            </div>
+            <h1>Sabor de Moçambique</h1>
+            <p class="status"><i class="fas fa-circle"></i> Aberto para Pedidos</p>
+            <!-- Menu Dropdown -->
+            <div class="menu-dropdown-wrapper">
+                <button class="dropdown-toggle" onclick="toggleDropdownMenu(event)">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div class="dropdown-menu" id="dropdown-menu" style="display: none;">
+                    <button class="dropdown-item" onclick="abrirInfoDropdown('horarios')">
+                        <i class="fas fa-clock"></i> Horários
+                    </button>
+                    <button class="dropdown-item" onclick="abrirInfoDropdown('enderecos')">
+                        <i class="fas fa-map-marker-alt"></i> Endereços
+                    </button>
+                    <button class="dropdown-item" onclick="abrirInfoDropdown('contato')">
+                        <i class="fas fa-phone-alt"></i> Contacto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="🔍 Pesquisar pratos..." class="search-input">
+    </div>
+
+       <!-- Informações do Restaurante -->
+    <section class="restaurant-info">
+        <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+                <strong>Tempo Estimado</strong><br>
+                30-45 minutos
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-calendar-check"></i>
+            <div>
+                <strong>Horário de Funcionamento</strong><br>
+                10h - 22h (Seg-Dom)
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <strong>Endereço</strong><br>
+                Rua da Zambézia, 123, Maputo
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+                <strong>Contacto</strong><br>
+                +258 84 9267219
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-share-square"></i>
+            <div>
+                <strong>Redes Sociais</strong><br>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+    
+
+    <nav class="nav-categorias">
+        <button class="tab-btn active" onclick="abrirTab('menu')">Menu</button>
+        <button class="tab-btn" onclick="abrirTab('acompanhamentos')">Acompanhamentos</button>
+        <button class="tab-btn" onclick="abrirTab('promocoes')">Promoções</button>
+        <button class="tab-btn" onclick="abrirTab('favoritos')">Favoritos</button>
+        <button class="tab-btn" onclick="abrirTab('perfil')">Perfil</button>
+    </nav>
+
+    <div id="menu" class="tab-content active">
+        <main class="menu-wrapper">
+            <section id="comidas" class="menu-section">
+                <h2 class="section-title">Pratos Principais</h2>
+                
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/frango zambeziana.jpg" alt="">                    </div>
+                    <div class="item-details">
+                        <h3>Frango Zambeziano</h3>
+                        <p>Frango suculento marinado em leite de coco e especiarias da Zambézia.</p>
+                        <span class="price">450 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/camarao.jpeg" alt="camarao">                    </div>
+                    <div class="item-details">
+                        <h3>Caril de Camarão</h3>
+                        <p>Camarão fresco da nossa costa cozido em molho cremoso de caril.</p>
+                        <span class="price">650 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/matapa.jpeg" alt="">                    </div>
+                    <div class="item-details">
+                        <h3>Matapa com Arroz</h3>
+                        <p>Folhas de mandioquinha picadas com amendoim e leite de coco.</p>
+                        <span class="price">350 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+            </section>
+
+            <section id="bebidas" class="menu-section">
+                <h2 class="section-title">🥤 Bebidas & Refrescos</h2>
+                
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/gengibre.jpeg" alt="">                    </div>
+                    <div class="item-details">
+                        <h3>Suco de Gengibre</h3>
+                        <p>Clássico moçambicano, refrescante e natural.</p>
+                        <span class="price">120 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+                        <img src="imagens/cocacola.jpg" alt="cocacola">
+                    </div>
+                    <div class="item-details">
+                        <h3>Coca-Cola Gelada</h3>
+                        <p>Refrigerante gelado (330ml).</p>
+                        <span class="price">100 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/maracuja.jpeg" alt="suco de maracuja">                    </div>
+                    <div class="item-details">
+                        <h3>Suco de Maracujá</h3>
+                        <p>Maracujá fresco com açúcar mascavo.</p>
+                        <span class="price">130 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/hortela.jpeg" alt="suco de hortelã">                    </div>
+                    <div class="item-details">
+                        <h3>Limonada de Hortelã</h3>
+                        <p>Limões frescos com hortelã gelada.</p>
+                        <span class="price">150 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/laurentina.jpeg" alt="laurentina preta">                    </div>
+                    <div class="item-details">
+                        <h3>Cerveja Laurentina Gelada</h3>
+                        <p>Cerveja nacional (330ml).</p>
+                        <span class="price">100 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+            </section>
+
+            <section id="sobremesas" class="menu-section">
+                <h2 class="section-title">Sobremesas</h2>
+                
+                <div class="item-card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=200" alt="Bolo de Chocolate">
+                    </div>
+                    <div class="item-details">
+                        <h3>Bolo de Chocolate Belga</h3>
+                        <p>Massa fofinha com recheio de ganache meio amargo.</p>
+                        <span class="price">250 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/frutas.jpeg" alt="frutas Tropicais">                    </div>
+                    <div class="item-details">
+                        <h3>Frutas Tropicais</h3>
+                        <p>Mix de manga, papaia e ananás fresco da época.</p>
+                        <span class="price">180 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/pudim.jpeg" alt="pudim de caramelo">                    </div>
+                    <div class="item-details">
+                        <h3>Pudim de Caramelo</h3>
+                        <p>Pudim de leite condensado com calda artesanal.</p>
+                        <span class="price">200 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="acompanhamentos" class="tab-content">
+        <main class="menu-wrapper">
+            <section class="menu-section">
+                <h2 class="section-title">Acompanhamentos</h2>
+                
+                <div class="item-card">
+                    <div class="image-box">
+                        <img src="imagens/batata.jpeg" alt="Batata Frita">
+                    </div>
+                    <div class="item-details">
+                        <h3>Batata Frita</h3>
+                        <p>Crocante e dourada, perfeita para acompanhar.</p>
+                        <span class="price">50 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/salada.jpeg" alt="salada fresca">                    </div>
+                    <div class="item-details">
+                        <h3>Salada Fresca</h3>
+                        <p>Mistura de folhas verdes com molho caseiro.</p>
+                        <span class="price">40 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+
+                <div class="item-card">
+                    <div class="image-box">
+<img src="imagens/arroz.jpeg" alt="Arroz Extra">                    </div>
+                    <div class="item-details">
+                        <h3>Arroz Extra</h3>
+                        <p>Porção extra de arroz branco.</p>
+                        <span class="price">30 MT</span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="promocoes" class="tab-content">
+        <main class="menu-wrapper">
+            <section class="menu-section">
+                <h2 class="section-title">Promoções Especiais</h2>
+                <div class="item-card promocao">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=200" alt="Combo Família">
+                    </div>
+                    <div class="item-details">
+                        <h3>Combo Família</h3>
+                        <p>Frango + Matapa + 2 Bebidas (20% off)</p>
+                        <span class="price">1200 MT <small>(era 1500 MT)</small></span>
+                    </div>
+                    <button class="add-btn">+</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="favoritos" class="tab-content">
+        <main class="menu-wrapper">
+            <section class="menu-section">
+                <h2 class="section-title">Seus Favoritos</h2>
+                <p id="favoritos-vazio">Nenhum favorito ainda. Clique no coração nos pratos!</p>
+                <div id="favoritos-lista"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="perfil" class="tab-content">
+        <main class="menu-wrapper">
+            <section class="menu-section">
+                <h2 class="section-title">Seu Perfil</h2>
+                <div class="perfil-info">
+                    <p><strong>Nome:</strong> <span id="perfil-nome">Visitante</span></p>
+                    <p><strong>Pedidos:</strong> <span id="perfil-pedidos">0</span></p>
+                    <button onclick="editarPerfil()">Editar Perfil</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Métodos de Pagamento -->
+    <section class="payment-methods">
+        <h3>Métodos de Pagamento Aceitos</h3>
+        <div class="payment-icons">
+            <div class="payment-item">
+                <i class="fab fa-cc-visa"></i>
+                <span>Visa</span>
+            </div>
+            <div class="payment-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>M-Pesa</span>
+            </div>
+            <div class="payment-item">
+                <i class="fas fa-cash-register"></i>
+                <span>POS</span>
+            </div>
+            <div class="payment-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Cartão de Crédito</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-action">
+        <div class="footer-buttons">
+            <div class="btn-checkout" id="carrinho-btn" onclick="finalizarPedido()">
+                <div class="carrinho-icon-wrapper">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="badge-contador" class="badge">0</span>
+                </div>
+                <span>Ver Pedido</span>
+            </div>
+            <button class="btn-cancelar-pedido" id="btn-cancelar" onclick="cancelarPedido()" style="display: none;">
+                <i class="fas fa-trash-alt"></i> Cancelar Pedido
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal para Quantidade -->
+    <div id="modal-extras" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2 id="modal-titulo-prato">Prato Selecionado</h2>
+            <p>Escolha a quantidade:</p>
+            <form>
+                <label>Quantidade: <input type="number" id="quantidade-extra" min="1" value="1"></label><br>
+            </form>
+            <button type="button" onclick="confirmarAdicao()">Confirmar</button>
+        </div>
+    </div>
+
+    <!-- Modal Profissional do Prato (imagem ampliada, título, descrição, preço) -->
+    <div id="modal-prato" class="modal-prato" style="display: none;">
+        <div class="modal-prato-content" role="dialog" aria-modal="true" aria-labelledby="modal-prato-titulo">
+            <button class="modal-prato-close" aria-label="Fechar" onclick="fecharModalPrato()">&times;</button>
+            <div class="modal-prato-body">
+                <img id="modal-prato-img" src="" alt="Imagem do prato">
+                <div class="modal-prato-details">
+                    <h2 id="modal-prato-titulo">Título do Prato</h2>
+                    <p id="modal-prato-descricao">Descrição detalhada do prato aparecerá aqui.</p>
+                    <p class="modal-prato-preco" id="modal-prato-preco">Preço</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
